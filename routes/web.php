@@ -5,6 +5,7 @@ use App\Http\Controllers\AttachmentCommentController;
 use App\Http\Controllers\AuditController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\CommentsController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\DocumentPdfController;
@@ -15,9 +16,10 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\UserApprovalController;
 use App\Http\Controllers\UserManagementController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => redirect()->route(auth()->check() ? 'dashboard' : 'login'));
+Route::get('/', fn () => redirect()->route(Auth::check() ? 'dashboard' : 'login'));
 
 /*
 |--------------------------------------------------------------------------
@@ -131,6 +133,12 @@ Route::middleware('auth')->group(function () {
             Route::get('users/create', [UserManagementController::class, 'create'])->name('users.create');
             Route::post('users', [UserManagementController::class, 'store'])->name('users.store');
             Route::post('users/{user}/toggle-status', [UserManagementController::class, 'toggleStatus'])->name('users.toggleStatus');
+        });
+
+        // comments
+        Route::prefix('documents/{document}')->group(function () {
+            Route::get('/comments', [CommentsController::class, 'index'])->name('comments.index');
+            Route::post('/comments', [CommentsController::class, 'store'])->name('comments.store');
         });
     });
 });

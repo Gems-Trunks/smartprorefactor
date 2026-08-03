@@ -47,7 +47,8 @@
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
-                        <tr><th>No. Dokumen</th><th>Judul</th><th>Jenis</th><th>Dept</th><th>No. Revisi</th><th>Status</th><th class="text-end">Aksi</th></tr>
+                        <tr><th>No. Dokumen</th><th>Judul</th><th>Jenis</th><th>Dept</th><th>No. Revisi</th><th>Status</th><th>catatan non staff</th>
+                            <th class="text-end">Aksi</th></tr>
                     </thead>
                     <tbody>
                         @forelse ($documents as $doc)
@@ -64,6 +65,7 @@
                                         <span class="badge bg-warning text-dark">Sedang Direvisi</span>
                                     @endif
                                 </td>
+                                <td><x-comment.comment-button :dokumen="$doc" /></td>
                                 <td class="text-end text-nowrap">
                                     <a href="{{ route('documents.pdf', $doc) }}" target="_blank" class="btn btn-sm btn-outline-danger"><i class="bi bi-file-earmark-pdf"></i> PDF</a>
                                     @can('document.request_revision')
@@ -100,4 +102,5 @@
         </div>
         @if ($documents->hasPages())<div class="card-footer bg-white">{{ $documents->links() }}</div>@endif
     </div>
+    <x-comment.comment-modal />
 @endsection

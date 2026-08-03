@@ -96,6 +96,11 @@ class Document extends Model
         return $this->hasMany(Attachment::class);
     }
 
+    public function comments()
+    {
+        return $this->hasMany(Comment::class, 'id_document')->latest();
+    }
+
     /**
      * Dokumen yang SEDANG BERLAKU.
      *
