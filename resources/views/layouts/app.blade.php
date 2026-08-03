@@ -197,7 +197,10 @@
     $deptIcon = fn ($code) => $deptIconMap[strtoupper($code)] ?? 'bi-building';
 @endphp
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 97fbe68b400fd4df877f2e0469f549b8dc9f1a15
 <div x-data="{ sidebar: false,
     docMenu: {{ request()->routeIs('documents.create') ? 'true' : 'false' }},
     statusMenu: {{ request()->routeIs('documents.index') || request()->routeIs('documents.staffStatus') ? 'true' : 'false' }},

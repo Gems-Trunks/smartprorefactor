@@ -17,7 +17,10 @@ use App\Services\DocumentWizard;
 use App\Services\SchemaService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+<<<<<<< HEAD
 use Illuminate\Support\Facades\Storage;
+=======
+>>>>>>> 97fbe68b400fd4df877f2e0469f549b8dc9f1a15
 
 /**
  * PEMBUATAN dokumen: daftar "Status Dokumen", wizard pengisian bertahap,
@@ -48,7 +51,11 @@ class DocumentController extends Controller
         // di menu "Dokumen Berlaku").
         $glOwnScope = ! $user->can('document.view_all') && $user->can('document.create');
 
+<<<<<<< HEAD
         $query = Document::with('type', 'department', 'creator',)->withCount('comments')->latest();
+=======
+        $query = Document::with('type', 'department', 'creator')->latest();
+>>>>>>> 97fbe68b400fd4df877f2e0469f549b8dc9f1a15
 
         if ($glOwnScope) {
             // "Dokumen Saya": semua buatannya KECUALI versi lama yg SEDANG DIREVISI
@@ -81,7 +88,11 @@ class DocumentController extends Controller
         return view('documents.index', [
             'documents' => $query->paginate(15)->withQueryString(),
             'filters' => $request->only('q', 'status', 'type', 'department_id'),
+<<<<<<< HEAD
             'types' => DocumentType::orderBy('code')->pluck('code'),
+=======
+            'types' => \App\Models\DocumentType::orderBy('code')->pluck('code'),
+>>>>>>> 97fbe68b400fd4df877f2e0469f549b8dc9f1a15
             'departments' => $user->can('document.view_all') ? Department::orderBy('code')->get() : collect(),
             // GL "Dokumen Saya" memuat segala status → filter status tampilkan semua.
             'showAllStatuses' => $glOwnScope,
@@ -144,7 +155,11 @@ class DocumentController extends Controller
     {
         $this->authorizeView($request, $document);
 
+<<<<<<< HEAD
         $timeline = AuditLog::where('document_id', $document->id)
+=======
+        $timeline = \App\Models\AuditLog::where('document_id', $document->id)
+>>>>>>> 97fbe68b400fd4df877f2e0469f549b8dc9f1a15
             ->with('user')->orderBy('created_at')->get();
 
         return view('documents.show', [
@@ -238,10 +253,17 @@ class DocumentController extends Controller
             $document->submitted_at = now();
             $document->save();
 
+<<<<<<< HEAD
             app(AuditService::class)->log('document.submit', $document->id, ['status' => 'waiting_for_review', 'round' => $document->revision_round]);
             $document->reviewer?->notify(new DocumentNotification(
                 $document, "Dokumen {$document->doc_number} perlu ditinjau.", 'bi-clipboard-check', 'review.index'
             ));
+=======
+            app(\App\Services\AuditService::class)->log('document.submit', $document->id, ['status' => 'waiting_for_review', 'round' => $document->revision_round]);
+        $document->reviewer?->notify(new \App\Notifications\DocumentNotification(
+            $document, "Dokumen {$document->doc_number} perlu ditinjau.", 'bi-clipboard-check', 'review.index'
+        ));
+>>>>>>> 97fbe68b400fd4df877f2e0469f549b8dc9f1a15
 
             return redirect()->route('documents.index')->with('status', "Dokumen {$document->doc_number} dikirim untuk ditinjau.");
         }
@@ -326,7 +348,11 @@ class DocumentController extends Controller
             'size' => $uploaded->getSize(),
         ]);
 
+<<<<<<< HEAD
         return response()->json(['ok' => true, 'path' => $path, 'url' => Storage::url($path)]);
+=======
+        return response()->json(['ok' => true, 'path' => $path, 'url' => \Illuminate\Support\Facades\Storage::url($path)]);
+>>>>>>> 97fbe68b400fd4df877f2e0469f549b8dc9f1a15
     }
 
     /** Kirim dari index — draft menjadi in_review bila peninjau & penyetuju sudah dipilih. */
@@ -356,8 +382,13 @@ class DocumentController extends Controller
         $document->status = 'waiting_for_review';
         $document->submitted_at = now();
         $document->save();
+<<<<<<< HEAD
         app(AuditService::class)->log('document.submit', $document->id, ['status' => 'waiting_for_review', 'round' => $document->revision_round]);
         $document->reviewer?->notify(new DocumentNotification(
+=======
+        app(\App\Services\AuditService::class)->log('document.submit', $document->id, ['status' => 'waiting_for_review', 'round' => $document->revision_round]);
+        $document->reviewer?->notify(new \App\Notifications\DocumentNotification(
+>>>>>>> 97fbe68b400fd4df877f2e0469f549b8dc9f1a15
             $document, "Dokumen {$document->doc_number} perlu ditinjau.", 'bi-clipboard-check', 'review.index'
         ));
 
@@ -372,7 +403,11 @@ class DocumentController extends Controller
         abort_unless($document->status === 'waiting_for_review', 403, 'Hanya dokumen yang menunggu tinjauan yang bisa ditarik.');
 
         $document->update(['status' => 'draft']);
+<<<<<<< HEAD
         app(AuditService::class)->log('document.withdraw', $document->id);
+=======
+        app(\App\Services\AuditService::class)->log('document.withdraw', $document->id);
+>>>>>>> 97fbe68b400fd4df877f2e0469f549b8dc9f1a15
 
         return redirect()->route('documents.index')->with('status', "Dokumen {$document->doc_number} ditarik kembali ke draft.");
     }
@@ -390,6 +425,7 @@ class DocumentController extends Controller
 
         $back = $document->status === 'obsolete' ? 'documents.obsolete' : 'documents.index';
         $document->delete();
+<<<<<<< HEAD
         app(AuditService::class)->log('document.delete', $document->id);
 
         return redirect()->route($back)->with('status', 'Dokumen dihapus.');
@@ -401,4 +437,10 @@ class DocumentController extends Controller
 
         return $dataDocument;
     }
+=======
+        app(\App\Services\AuditService::class)->log('document.delete', $document->id);
+
+        return redirect()->route($back)->with('status', 'Dokumen dihapus.');
+    }
+>>>>>>> 97fbe68b400fd4df877f2e0469f549b8dc9f1a15
 }
