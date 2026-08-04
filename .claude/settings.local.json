@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(php artisan migrate --no-interaction)",
+      "PowerShell(php artisan db:seed --class=DocumentTypeSeeder --no-interaction)",
+      "PowerShell(php artisan test --filter=DashboardWidgetTest 2>&1)"
+    ]
+  }
+}
